@@ -1,18 +1,14 @@
 package pixelframework
 
 import (
-	"fmt"
-
+	// "github.com/gopxl/pixel/v2"
 	"github.com/gopxl/pixel/v2/backends/opengl"
 )
 
 type PixelGameScene interface {
-	init(win opengl.Window) error
-	render() error
-	destroy()
-}
+	Init(game *PixelGameController)
+	Render(game *PixelGameController, win *opengl.Window, dt float64)
+	HandleKey(game *PixelGameController, win *opengl.Window, dt float64)
 
-func Hello(name string) string {
-	message := fmt.Sprintf("Hi, %v. Welcome!", name)
-	return message
+	OnShowScene(game *PixelGameController)
 }
