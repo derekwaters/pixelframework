@@ -105,5 +105,7 @@ func (scene *PixelMenuScene) HandleKey(game *PixelGameController, win *opengl.Wi
 
 func (scene *PixelMenuScene) OnShowScene(game *PixelGameController) {
 	game.Sounds.StopAll()
-	game.Sounds.Loop(scene.data.MenuBgMusicName)
+	if (len(scene.data.MenuBgMusicName) > 0) {
+		game.Sounds.Loop(scene.data.MenuBgMusicName)
+	}
 }
